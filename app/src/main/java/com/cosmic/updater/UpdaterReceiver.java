@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater;
+package com.cosmic.updater;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -12,16 +12,16 @@ import android.os.PowerManager;
 
 import androidx.preference.PreferenceManager;
 
-import org.lineageos.updater.controller.UpdaterService;
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils;
-import org.lineageos.updater.misc.Constants;
-import org.lineageos.updater.misc.Utils;
-import org.lineageos.updater.updatescheck.UpdatesCheckWorker;
+import com.cosmic.updater.controller.UpdaterService;
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils;
+import com.cosmic.updater.misc.Constants;
+import com.cosmic.updater.misc.Utils;
+import com.cosmic.updater.updatescheck.UpdatesCheckWorker;
 
 public class UpdaterReceiver extends BroadcastReceiver {
 
     public static final String ACTION_INSTALL_REBOOT =
-            "org.lineageos.updater.action.INSTALL_REBOOT";
+            "com.cosmic.updater.action.INSTALL_REBOOT";
 
     private static boolean isUpdateSuccessful(Context context) {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);

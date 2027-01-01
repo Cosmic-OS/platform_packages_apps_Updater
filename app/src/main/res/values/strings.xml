@@ -12,7 +12,7 @@
 
     <!-- Directory where the update files will be downloaded and stored.
          WARNING: The application can and will delete any unknown file. -->
-    <string name="download_path" translatable="false">/data/lineageos_updates/</string>
+    <string name="download_path" translatable="false">/data/cosmic_updates/</string>
 
     <!-- Directory where the downloads will be exported to.
          The path is relative to the root of the external storage.-->
@@ -24,7 +24,7 @@
           {type} - Build type
           {incr} - Incremental version
     -->
-    <string name="updater_server_url" translatable="false">https://download.lineageos.org/api/v2/devices/{device}/builds</string>
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/Cosmic-OS/platform_vendor_ota/halley-release/devices/{device}.json</string>
 
     <string name="verification_failed_notification">Verification failed</string>
     <string name="verifying_download_notification">Verifying update</string>
@@ -91,8 +91,9 @@
     <string name="menu_stream_updates_summary">Install updates while downloading. Disable to save update packages for export.</string>
     <string name="menu_delete_update">Delete</string>
     <string name="menu_export_update">Export update</string>
-    <string name="menu_changelog_url" translatable="false">https://github.com/Cosmic-OS</string>
-    <string name="menu_view_downloads">View on <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> Downloads</string>
+    <!-- Everything that changed in a build. 1 is the device and 2 the name of the build. -->
+    <string name="changelog_url" translatable="false">https://github.com/Cosmic-OS/platform_vendor_ota/blob/halley-release/changelogs/%1$s/%2$s.txt</string>
+    <string name="full_changelog">Full changelog</string>
     <string name="menu_metered_network_warning">Metered network warning</string>
     <string name="menu_metered_network_warning_summary">Warn before downloading over mobile data</string>
     <string name="menu_ab_perf_mode">Prioritize update process</string>
@@ -114,6 +115,7 @@
     <!-- Banner -->
     <string name="brand_name" translatable="false">Cosmic-OS</string>
     <string name="header_build_version" translatable="false">Cosmic-OS <xliff:g id="version" example="23.2">%1$s</xliff:g></string>
+    <string name="android_version">Android</string>
     <string name="build_date">Build date</string>
     <string name="security_update">Security update</string>
     <string name="show_changelog">Recent changes</string>
@@ -123,6 +125,13 @@
     <string name="header_download_url" translatable="false">github.com/Cosmic-OS</string>
     <string name="found_bug">Found a bug? Report it with our bug report guide:</string>
 
+    <!-- Whether the maintainer of the device publishes the updates of this build -->
+    <string name="build_official">Official</string>
+    <string name="build_unofficial">Unofficial</string>
+    <string name="maintainer">Maintainer</string>
+    <string name="unofficial_title">This build is updated from a file</string>
+    <string name="unofficial_description">It isn\'t an official build, so your phone doesn\'t look for updates. When whoever made it has a newer one, download that and install it here. It has to be signed with the same keys.</string>
+
     <string name="updates_zero_state_title">No updates available</string>
     <string name="updates_zero_state_description">New builds for this device will appear here when available.</string>
 
@@ -130,6 +139,8 @@
     <string name="list_build_version_date">Cosmic-OS <xliff:g id="version" example="14.1">%1$s</xliff:g> - <xliff:g id="date" example="July 11, 2017">%2$s</xliff:g></string>
     <string name="list_update_size">Update size: <xliff:g id="size" example="1.34 GB">%1$s</xliff:g></string>
     <string name="list_security_update">Security update: <xliff:g id="date" example="Jan 2026">%1$s</xliff:g></string>
+    <!-- Above the list of what is new in an update -->
+    <string name="list_changes">What\'s new</string>
     <string name="list_major_android_upgrade">Major Android upgrade</string>
     <string name="list_full_install">Full install: Safe to install over any previous build</string>
     <string name="list_major_upgrade_recovery_install">Major <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> version upgrades must be installed manually. Refer to your device\'s guide to continue.</string>

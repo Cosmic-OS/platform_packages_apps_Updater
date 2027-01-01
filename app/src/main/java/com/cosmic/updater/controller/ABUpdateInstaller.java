@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater.controller;
+package com.cosmic.updater.controller;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -14,13 +14,13 @@ import android.util.Log;
 
 import androidx.preference.PreferenceManager;
 
-import org.lineageos.updater.UpdaterApplication;
-import org.lineageos.updater.data.Update;
-import org.lineageos.updater.data.UpdateStatus;
-import org.lineageos.updater.data.UserPreferencesRepository;
-import org.lineageos.updater.download.SingleRangeHttpFetcher;
-import org.lineageos.updater.misc.Constants;
-import org.lineageos.updater.misc.Utils;
+import com.cosmic.updater.UpdaterApplication;
+import com.cosmic.updater.data.Update;
+import com.cosmic.updater.data.UpdateStatus;
+import com.cosmic.updater.data.UserPreferencesRepository;
+import com.cosmic.updater.download.SingleRangeHttpFetcher;
+import com.cosmic.updater.misc.Constants;
+import com.cosmic.updater.misc.Utils;
 
 import java.io.BufferedReader;
 import java.io.File;

@@ -4,15 +4,13 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="300dp"
-    android:height="120dp"
-    android:viewportWidth="300"
-    android:viewportHeight="120">
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="420"
+    android:viewportHeight="420">
     <group
-        android:translateX="84.00"
-        android:translateY="-6.00"
-        android:scaleX="0.25800"
-        android:scaleY="0.25800">
+        android:translateX="-40"
+        android:translateY="-63">
         <path
             android:fillColor="#FFFFFFFF"
             android:fillType="evenOdd"

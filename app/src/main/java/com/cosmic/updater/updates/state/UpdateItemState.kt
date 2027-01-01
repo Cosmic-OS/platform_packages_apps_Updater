@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates.state
+package com.cosmic.updater.updates.state
 
 import androidx.annotation.StringRes
-import org.lineageos.updater.updates.action.UpdateActions
+import com.cosmic.updater.updates.action.UpdateActions
 
 data class UpdateItemState(
     val downloadId: String,
@@ -20,6 +20,7 @@ data class UpdateItemState(
     val androidUpdateInfo: String,
     val securityUpdate: String,
     @param:StringRes val installNote: Int,
+    val changes: List<String> = emptyList(),
 
     val progress: ProgressState?,
     val actions: UpdateActions,

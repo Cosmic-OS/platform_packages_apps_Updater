@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.preferences
+package com.cosmic.updater.preferences
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,14 +30,14 @@ import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.ui.Category
 import kotlinx.coroutines.launch
-import org.lineageos.updater.R
-import org.lineageos.updater.UpdaterApplication
-import org.lineageos.updater.data.CheckInterval
-import org.lineageos.updater.data.UserPreferencesRepository
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
-import org.lineageos.updater.ui.tv.TvTwoPaneScaffold
-import org.lineageos.updater.ui.tv.isTelevision
-import org.lineageos.updater.util.BatteryMonitor
+import com.cosmic.updater.R
+import com.cosmic.updater.UpdaterApplication
+import com.cosmic.updater.data.CheckInterval
+import com.cosmic.updater.data.UserPreferencesRepository
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.ui.tv.TvTwoPaneScaffold
+import com.cosmic.updater.ui.tv.isTelevision
+import com.cosmic.updater.util.BatteryMonitor
 import java.io.File
 
 @Composable
@@ -108,7 +108,10 @@ private fun PreferencesContent(
         }
     }
 
-    Category(title = stringResource(R.string.pref_category_background_sync)) {
+    // An unofficial build is only updated from a file.
+    val isOfficial = DeviceInfoUtils.isOfficial
+
+    if (isOfficial) Category(title = stringResource(R.string.pref_category_background_sync)) {
         SwitchPreference(object : SwitchPreferenceModel {
             override val title = stringResource(R.string.menu_auto_updates_check)
             override val summary = { autoUpdatesCheckSummary }
@@ -144,7 +147,7 @@ private fun PreferencesContent(
     }
 
     Category(title = stringResource(R.string.pref_category_download_install)) {
-        if (isABDevice) {
+        if (isABDevice && isOfficial) {
             SwitchPreference(object : SwitchPreferenceModel {
                 override val title = stringResource(R.string.menu_stream_updates)
                 override val summary = { streamUpdatesSummary }
@@ -153,7 +156,9 @@ private fun PreferencesContent(
                     coroutineScope.launch { repository.setStreamUpdates(value) }
                 }
             })
-        } else {
+        }
+
+        if (!isABDevice) {
             SwitchPreference(object : SwitchPreferenceModel {
                 override val title = stringResource(R.string.menu_auto_delete_updates)
                 override val summary = { autoDeleteUpdatesSummary }
@@ -164,7 +169,7 @@ private fun PreferencesContent(
             })
         }
 
-        SwitchPreference(object : SwitchPreferenceModel {
+        if (isOfficial) SwitchPreference(object : SwitchPreferenceModel {
             override val title = stringResource(R.string.menu_metered_network_warning)
             override val summary = { meteredNetworkWarningSummary }
             override val checked = { meteredNetworkWarning }

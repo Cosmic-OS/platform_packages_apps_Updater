@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater.controller;
+package com.cosmic.updater.controller;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -11,14 +11,14 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Log;
 
-import org.lineageos.updater.UpdaterApplication;
-import org.lineageos.updater.data.Update;
-import org.lineageos.updater.data.UpdateStatus;
-import org.lineageos.updater.data.UserPreferencesRepository;
-import org.lineageos.updater.data.source.local.UpdatesLocalDataSource;
-import org.lineageos.updater.data.source.local.UpdatesDatabase;
-import org.lineageos.updater.download.DownloadClient;
-import org.lineageos.updater.misc.Utils;
+import com.cosmic.updater.UpdaterApplication;
+import com.cosmic.updater.data.Update;
+import com.cosmic.updater.data.UpdateStatus;
+import com.cosmic.updater.data.UserPreferencesRepository;
+import com.cosmic.updater.data.source.local.UpdatesLocalDataSource;
+import com.cosmic.updater.data.source.local.UpdatesDatabase;
+import com.cosmic.updater.download.DownloadClient;
+import com.cosmic.updater.misc.Utils;
 
 import java.io.File;
 import java.io.IOException;
@@ -267,7 +267,8 @@ public class UpdaterController {
                     }
                     mUpdatesLocalDataSource.changeStatus(downloadId, UpdateStatus.VERIFIED);
                 } else {
-                    mUpdatesLocalDataSource.removeUpdate(downloadId);
+                    // It stays in the list, so that it can be downloaded again.
+                    mUpdatesLocalDataSource.changeStatus(downloadId, UpdateStatus.VERIFICATION_FAILED);
                     synchronized (entry) {
                         entry.mUpdate = entry.mUpdate.toBuilder()
                                 .setProgress(0)

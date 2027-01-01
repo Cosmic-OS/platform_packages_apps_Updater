@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates
+package com.cosmic.updater.updates
 
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
@@ -42,14 +42,14 @@ import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spa.widget.ui.LinearProgressBar
-import org.lineageos.updater.R
-import org.lineageos.updater.updates.action.UpdateAction
-import org.lineageos.updater.updates.action.UpdateActionType
-import org.lineageos.updater.updates.action.UpdateActions
-import org.lineageos.updater.updates.button.ActionBar
-import org.lineageos.updater.updates.button.ActionBarButton
-import org.lineageos.updater.updates.state.ProgressState
-import org.lineageos.updater.updates.state.UpdateItemState
+import com.cosmic.updater.R
+import com.cosmic.updater.updates.action.UpdateAction
+import com.cosmic.updater.updates.action.UpdateActionType
+import com.cosmic.updater.updates.action.UpdateActions
+import com.cosmic.updater.updates.button.ActionBar
+import com.cosmic.updater.updates.button.ActionBarButton
+import com.cosmic.updater.updates.state.ProgressState
+import com.cosmic.updater.updates.state.UpdateItemState
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -160,6 +160,18 @@ fun UpdateItem(
                                         )
                                     )
                                 }
+                                if (state.changes.isNotEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.list_changes),
+                                        modifier = Modifier.padding(
+                                            top = SettingsSpace.small1,
+                                            bottom = SettingsSpace.extraSmall2,
+                                        ),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        style = MaterialTheme.typography.titleSmall,
+                                    )
+                                    state.changes.forEach { change -> Change(change) }
+                                }
                                 HorizontalDivider(
                                     modifier = Modifier.padding(
                                         top = SettingsSpace.small1,
@@ -208,6 +220,19 @@ fun UpdateItem(
                 )
             }
         }
+    }
+}
+
+/** One thing that is new, behind a dot that stays beside its first line. */
+@Composable
+private fun Change(text: String) {
+    Row(modifier = Modifier.padding(vertical = SettingsSpace.extraSmall1)) {
+        Text(
+            text = "•",
+            modifier = Modifier.alignByBaseline().padding(end = SettingsSpace.extraSmall4),
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(text = text, modifier = Modifier.alignByBaseline())
     }
 }
 
@@ -269,7 +294,7 @@ private fun UpdateItemIdleCollapsedPreview() {
                     ),
                     overflow = listOf(
                         UpdateAction(
-                            type = UpdateActionType.VIEW_DOWNLOADS,
+                            type = UpdateActionType.VIEW_CHANGELOG,
                         ),
                     ),
                 ),
@@ -339,7 +364,7 @@ private fun UpdateItemDownloadingPreview() {
                     ),
                     overflow = listOf(
                         UpdateAction(
-                            type = UpdateActionType.VIEW_DOWNLOADS,
+                            type = UpdateActionType.VIEW_CHANGELOG,
                         ),
                     ),
                 ),

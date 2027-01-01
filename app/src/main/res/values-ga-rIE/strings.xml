@@ -57,7 +57,6 @@
     <string name="menu_stream_updates_summary">Suiteáil nuashonruithe agus iad á n-íoslódáil. Díchumasaigh chun pacáistí nuashonraithe a shábháil lena n-onnmhairiú.</string>
     <string name="menu_delete_update">Scrios</string>
     <string name="menu_export_update">Easpórtáil nuashonrú</string>
-    <string name="menu_view_downloads">Féach ar Íoslódálacha <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g></string>
     <string name="menu_metered_network_warning">Rabhadh líonra méadraithe</string>
     <string name="menu_metered_network_warning_summary">Rabhadh roimh íoslódáil thar shonraí soghluaiste</string>
     <string name="menu_ab_perf_mode">Tabhair tosaíocht don phróiseas nuashonraithe</string>

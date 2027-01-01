@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater.download;
+package com.cosmic.updater.download;
 
 import java.io.File;
 import java.io.IOException;

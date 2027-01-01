@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.ui.tv
+package com.cosmic.updater.ui.tv
 
 import android.content.res.Configuration
 import androidx.compose.animation.core.animateFloatAsState

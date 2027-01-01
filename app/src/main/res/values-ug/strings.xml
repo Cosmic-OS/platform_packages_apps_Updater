@@ -58,7 +58,6 @@
     <string name="menu_stream_updates_summary">يېڭىلانمىنى چۈشۈرۈۋاتقاندا ئورنىتىدۇ. يېڭىلانما بوغچىسىنى چىقىرىش ئۈچۈن ساقلاشنى چەكلەيدۇ.</string>
     <string name="menu_delete_update">ئۆچۈر</string>
     <string name="menu_export_update">يېڭىلاشنى چىقار</string>
-    <string name="menu_view_downloads"><xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> دا چۈشۈرۈشنى كۆرسەت</string>
     <string name="menu_metered_network_warning">ئېقىم ھېسابلىنىدىغان تور ئاگاھلاندۇرۇشى</string>
     <string name="menu_metered_network_warning_summary">كۆچمە سانلىق مەلۇمات ئىشلىتىۋاتقاندا چۈشۈرۈشتىن ئىلگىرى ئاگاھلاندۇرىدۇ</string>
     <string name="menu_ab_perf_mode">يېڭىلاش جەريانىنى ئەلالاشتۇرىدۇ</string>

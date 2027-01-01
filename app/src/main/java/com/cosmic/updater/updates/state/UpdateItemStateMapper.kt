@@ -3,22 +3,22 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates.state
+package com.cosmic.updater.updates.state
 
 import android.content.Context
 import android.os.Build
 import android.text.format.Formatter
-import org.lineageos.updater.R
-import org.lineageos.updater.controller.UpdaterController
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.data.UpdateStatus
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
-import org.lineageos.updater.updates.action.UpdateAction
-import org.lineageos.updater.updates.action.UpdateActionType
-import org.lineageos.updater.updates.action.UpdateActions
-import org.lineageos.updater.util.InstallUtils
-import org.lineageos.updater.util.NetworkMonitor.NetworkState
-import org.lineageos.updater.util.StringUtil
+import com.cosmic.updater.R
+import com.cosmic.updater.controller.UpdaterController
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.data.UpdateStatus
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.updates.action.UpdateAction
+import com.cosmic.updater.updates.action.UpdateActionType
+import com.cosmic.updater.updates.action.UpdateActions
+import com.cosmic.updater.util.InstallUtils
+import com.cosmic.updater.util.NetworkMonitor.NetworkState
+import com.cosmic.updater.util.StringUtil
 
 class UpdateItemStateMapper(
     private val context: Context,
@@ -160,7 +160,7 @@ class UpdateItemStateMapper(
                     add(action(type = UpdateActionType.DELETE, enabled = !state.isBusy))
                 }
                 if (update.downloadUrl != null) {
-                    add(action(UpdateActionType.VIEW_DOWNLOADS))
+                    add(action(UpdateActionType.VIEW_CHANGELOG))
                 }
             },
         )
@@ -193,6 +193,7 @@ class UpdateItemStateMapper(
                 InstallUtils.BlockedReason.VERSION_UNSUPPORTED -> R.string.list_major_upgrade_recovery_install
                 InstallUtils.BlockedReason.NONE -> R.string.list_full_install
             },
+            changes = update.changes,
             progress = progress,
             actions = actions,
         )

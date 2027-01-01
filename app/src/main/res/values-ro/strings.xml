@@ -57,7 +57,6 @@
     <string name="menu_stream_updates_summary">Instalați actualizările în timpul descărcării. Dezactivați pentru a salva pachetele de actualizare pentru export.</string>
     <string name="menu_delete_update">Șterge</string>
     <string name="menu_export_update">Exportează actualizarea</string>
-    <string name="menu_view_downloads">Vezi pe <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> Descărcări</string>
     <string name="menu_metered_network_warning">Avertizare rețea contorizată</string>
     <string name="menu_metered_network_warning_summary">Avertizează înainte de a descărca pe date mobile</string>
     <string name="menu_ab_perf_mode">Proces update prioritar</string>

@@ -6,7 +6,7 @@
 
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
-package org.lineageos.updater.ui
+package com.cosmic.updater.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,10 +29,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import com.android.settingslib.spa.debug.UiModePreviews
+import com.android.settingslib.spa.framework.theme.LocalSpaLook
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.framework.theme.SettingsTheme
-import org.lineageos.updater.R
+import com.cosmic.updater.R
 
 /**
  * Local copy of SettingsLib's private CollapseBar so Updater can reuse the same expand/collapse
@@ -52,6 +53,9 @@ fun CollapseBar(
             stringResource(R.string.see_more, hiddenItemCount)
         }
 
+    // It stands on the page itself.
+    val ink = LocalSpaLook.current?.ink ?: MaterialTheme.colorScheme.onSurface
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -70,13 +74,14 @@ fun CollapseBar(
             modifier = Modifier
                 .size(SettingsDimension.itemIconSize)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                .background(ink.copy(alpha = 0.16f)),
+            tint = ink,
         )
         Spacer(Modifier.width(SettingsSpace.extraSmall4))
         Text(
             text = text,
             style = MaterialTheme.typography.bodyLargeEmphasized,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = ink,
         )
     }
 }

@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater;
+package com.cosmic.updater;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -22,10 +22,10 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 
-import org.lineageos.updater.controller.UpdaterController;
-import org.lineageos.updater.controller.UpdaterService;
-import org.lineageos.updater.data.Update;
-import org.lineageos.updater.util.StringUtil;
+import com.cosmic.updater.controller.UpdaterController;
+import com.cosmic.updater.controller.UpdaterService;
+import com.cosmic.updater.data.Update;
+import com.cosmic.updater.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -210,7 +210,11 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
             return;
         }
 
-        Update update = mUpdaterService.getUpdaterController().getUpdate(downloadId);
+        Update update = mUpdaterService == null ? null
+                : mUpdaterService.getUpdaterController().getUpdate(downloadId);
+        if (update == null) {
+            return;
+        }
         switch (update.getStatus()) {
             case PAUSED_ERROR:
                 showToast(R.string.snack_download_failed, Toast.LENGTH_LONG);

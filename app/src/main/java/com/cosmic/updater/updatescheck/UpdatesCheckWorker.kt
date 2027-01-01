@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updatescheck
+package com.cosmic.updater.updatescheck
 
 import android.content.Context
 import android.util.Log
@@ -21,8 +21,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import org.lineageos.updater.UpdaterApplication
-import org.lineageos.updater.data.CheckInterval
+import com.cosmic.updater.UpdaterApplication
+import com.cosmic.updater.data.CheckInterval
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.toJavaDuration
 
@@ -33,7 +34,7 @@ class UpdatesCheckWorker(
     override suspend fun doWork(): Result {
         return try {
             val application = applicationContext as UpdaterApplication
-            val fetchedAt = application.updatesRepository.fetchUpdates()
+            val fetchedAt = application.updatesRepository.fetchUpdates(notify = true)
             if (fetchedAt != null) {
                 application.appStateRepository.setLastCheckedTimestamp(fetchedAt)
             }
@@ -72,6 +73,8 @@ class UpdatesCheckWorker(
 
         @JvmStatic
         fun schedulePeriodicCheck(context: Context) {
+            // Nobody publishes updates for an unofficial build.
+            if (!DeviceInfoUtils.isOfficial) return cancelPeriodicCheck(context)
             CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
                 val prefs =
                     (context.applicationContext as UpdaterApplication).userPreferencesRepository
@@ -87,6 +90,7 @@ class UpdatesCheckWorker(
 
         @JvmStatic
         fun reschedulePeriodicCheck(context: Context) {
+            if (!DeviceInfoUtils.isOfficial) return cancelPeriodicCheck(context)
             CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
                 val prefs =
                     (context.applicationContext as UpdaterApplication).userPreferencesRepository

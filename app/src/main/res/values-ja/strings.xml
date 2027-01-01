@@ -58,7 +58,6 @@
     <string name="menu_stream_updates_summary">ダウンロード中にアップデートをインストールします。エクスポート用のアップデートパッケージの保存するには無効にしてください。</string>
     <string name="menu_delete_update">削除</string>
     <string name="menu_export_update">アップデートのエクスポート</string>
-    <string name="menu_view_downloads"><xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> ダウンロードで表示</string>
     <string name="menu_metered_network_warning">従量制課金接続の警告</string>
     <string name="menu_metered_network_warning_summary">モバイルデータでダウンロードする前に警告する</string>
     <string name="menu_ab_perf_mode">更新プロセスを優先する</string>

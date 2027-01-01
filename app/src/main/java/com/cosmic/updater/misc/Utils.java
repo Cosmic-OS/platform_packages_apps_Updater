@@ -2,23 +2,25 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater.misc;
+package com.cosmic.updater.misc;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.storage.StorageManager;
 import android.util.Log;
 
 import androidx.preference.PreferenceManager;
 
-import org.lineageos.updater.R;
-import org.lineageos.updater.controller.UpdaterService;
-import org.lineageos.updater.data.UserPreferencesRepository;
-import org.lineageos.updater.data.Update;
-import org.lineageos.updater.data.source.local.UpdatesLocalDataSource;
-import org.lineageos.updater.data.source.local.UpdatesDatabase;
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils;
+import com.cosmic.updater.R;
+import com.cosmic.updater.controller.UpdaterService;
+import com.cosmic.updater.data.UserPreferencesRepository;
+import com.cosmic.updater.data.Update;
+import com.cosmic.updater.data.source.local.UpdatesLocalDataSource;
+import com.cosmic.updater.data.source.local.UpdatesDatabase;
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -32,6 +34,20 @@ public class Utils {
     private static final String TAG = "Utils";
 
     private Utils() {
+    }
+
+    /** Opens what changed in the build of this name, in the browser. */
+    public static void openChangelog(Context context, String build) {
+        openLink(context, context.getString(R.string.changelog_url,
+                DeviceInfoUtils.getDevice(), build));
+    }
+
+    public static void openLink(Context context, String url) {
+        try {
+            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            Log.w(TAG, "There is no browser for " + url);
+        }
     }
 
     public static File getDownloadPath(Context context) {

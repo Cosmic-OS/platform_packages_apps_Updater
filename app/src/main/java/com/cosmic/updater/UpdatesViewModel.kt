@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater
+package com.cosmic.updater
 
 import android.app.Application
 import android.util.Log
@@ -19,9 +19,11 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.updatescheck.UpdatesCheckModel
-import org.lineageos.updater.updatescheck.UpdatesCheckState
+import com.cosmic.updater.data.Maintainer
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.updatescheck.UpdatesCheckModel
+import com.cosmic.updater.updatescheck.UpdatesCheckState
 
 private const val TAG = "UpdatesViewModel"
 
@@ -34,6 +36,7 @@ class UpdatesViewModel(
         val isOnline: Boolean = true,
         val lastCheckedTimestamp: Long = 0L,
         val hasUpdateCheckFailed: Boolean = false,
+        val maintainers: List<Maintainer> = emptyList(),
     ) {
         val updatesCheckModel = UpdatesCheckModel(
             state = when {
@@ -64,6 +67,12 @@ class UpdatesViewModel(
         }
 
         viewModelScope.launch {
+            appStateRepository.maintainersFlow.collect { maintainers ->
+                _uiState.update { it.copy(maintainers = maintainers) }
+            }
+        }
+
+        viewModelScope.launch {
             repository.observeLocalUpdates().collect { updates ->
                 _uiState.update { it.copy(updates = updates) }
             }
@@ -81,7 +90,7 @@ class UpdatesViewModel(
     }
 
     fun fetchUpdates() {
-        if (_uiState.value.isCheckingForUpdates) return
+        if (!DeviceInfoUtils.isOfficial || _uiState.value.isCheckingForUpdates) return
 
         viewModelScope.launch {
             _uiState.update {

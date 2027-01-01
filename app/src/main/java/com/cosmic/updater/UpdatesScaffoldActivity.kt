@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater
+package com.cosmic.updater
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,6 +11,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,9 +19,12 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -30,6 +34,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -42,24 +47,27 @@ import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spa.widget.scaffold.SettingsScaffold
 import com.android.settingslib.spa.widget.ui.Category
-import org.lineageos.updater.controller.UpdaterController
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.data.UpdateStatus
-import org.lineageos.updater.deviceinfo.DeviceInfoBanner
-import org.lineageos.updater.preferences.PreferencesActivity
-import org.lineageos.updater.ui.tv.TvUpdatesScreen
-import org.lineageos.updater.ui.tv.isTelevision
-import org.lineageos.updater.updates.UpdateList
-import org.lineageos.updater.updates.action.AlertDialogState
-import org.lineageos.updater.updates.action.UpdateAction
-import org.lineageos.updater.updates.action.UpdateActionDialog
-import org.lineageos.updater.updates.action.UpdateActionHandler
-import org.lineageos.updater.updates.state.UpdateItemState
-import org.lineageos.updater.updates.state.UpdateItemStateMapper
-import org.lineageos.updater.updatescheck.UpdatesCheck
-import org.lineageos.updater.updatescheck.UpdatesCheckModel
-import org.lineageos.updater.updatescheck.UpdatesCheckUiState
-import org.lineageos.updater.updatescheck.rememberUpdatesCheckUiState
+import com.cosmic.updater.controller.UpdaterController
+import com.cosmic.updater.data.Maintainer
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.data.UpdateStatus
+import com.cosmic.updater.deviceinfo.DeviceInfoBanner
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.misc.Utils
+import com.cosmic.updater.preferences.PreferencesActivity
+import com.cosmic.updater.ui.tv.TvUpdatesScreen
+import com.cosmic.updater.ui.tv.isTelevision
+import com.cosmic.updater.updates.UpdateList
+import com.cosmic.updater.updates.action.AlertDialogState
+import com.cosmic.updater.updates.action.UpdateAction
+import com.cosmic.updater.updates.action.UpdateActionDialog
+import com.cosmic.updater.updates.action.UpdateActionHandler
+import com.cosmic.updater.updates.state.UpdateItemState
+import com.cosmic.updater.updates.state.UpdateItemStateMapper
+import com.cosmic.updater.updatescheck.UpdatesCheck
+import com.cosmic.updater.updatescheck.UpdatesCheckModel
+import com.cosmic.updater.updatescheck.UpdatesCheckUiState
+import com.cosmic.updater.updatescheck.rememberUpdatesCheckUiState
 
 abstract class UpdatesScaffoldActivity : ComponentActivity() {
     private val viewModel by viewModels<UpdatesViewModel>()
@@ -169,6 +177,7 @@ private fun UpdatesScaffoldContent(
                 paddingValues = paddingValues,
                 updatesCheckModel = uiState.updatesCheckModel,
                 updates = uiState.updates,
+                maintainers = uiState.maintainers,
                 updaterController = updaterController,
                 controllerStateVersion = controllerStateVersion,
                 showDialog = { actionDialogState.value = it },
@@ -182,6 +191,7 @@ private fun UpdatesScaffoldContent(
                 paddingValues = paddingValues,
                 updatesCheckModel = uiState.updatesCheckModel,
                 updates = uiState.updates,
+                maintainers = uiState.maintainers,
                 updaterController = updaterController,
                 controllerStateVersion = controllerStateVersion,
                 showDialog = { actionDialogState.value = it },
@@ -199,6 +209,7 @@ private fun WideUpdatesScaffold(
     paddingValues: PaddingValues,
     updatesCheckModel: UpdatesCheckModel,
     updates: List<Update>,
+    maintainers: List<Maintainer>,
     updaterController: UpdaterController?,
     controllerStateVersion: Int,
     showDialog: (AlertDialogState) -> Unit,
@@ -228,6 +239,7 @@ private fun WideUpdatesScaffold(
         UpdatesActionPane(
             model = updatesCheckModel,
             updates = updates,
+            maintainers = maintainers,
             updaterController = updaterController,
             controllerStateVersion = controllerStateVersion,
             showDialog = showDialog,
@@ -249,6 +261,7 @@ private fun UpdatesScaffold(
     paddingValues: PaddingValues,
     updatesCheckModel: UpdatesCheckModel,
     updates: List<Update>,
+    maintainers: List<Maintainer>,
     updaterController: UpdaterController?,
     controllerStateVersion: Int,
     showDialog: (AlertDialogState) -> Unit,
@@ -260,13 +273,14 @@ private fun UpdatesScaffold(
     Column(
         Modifier
             .fillMaxSize()
-            .padding(paddingValues)
             .verticalScroll(rememberScrollState())
+            .padding(paddingValues)
     ) {
         UpdatesInformationPane()
         UpdatesActionPane(
             model = updatesCheckModel,
             updates = updates,
+            maintainers = maintainers,
             updaterController = updaterController,
             controllerStateVersion = controllerStateVersion,
             showDialog = showDialog,
@@ -289,6 +303,7 @@ private fun UpdatesInformationPane(
 private fun UpdatesActionPane(
     model: UpdatesCheckModel,
     updates: List<Update>,
+    maintainers: List<Maintainer>,
     updaterController: UpdaterController?,
     controllerStateVersion: Int,
     showDialog: (AlertDialogState) -> Unit,
@@ -308,20 +323,72 @@ private fun UpdatesActionPane(
     )
 
     Column(modifier = modifier) {
-        UpdatesCheck(
-            model = model,
-            uiState = actionState.checkUiState,
-            onCheckClick = onRefreshClick,
-        )
+        val isOfficial = DeviceInfoUtils.isOfficial
+        if (isOfficial) {
+            UpdatesCheck(
+                model = model,
+                uiState = actionState.checkUiState,
+                onCheckClick = onRefreshClick,
+            )
+        } else {
+            UnofficialNote()
+        }
         UpdateList(
             items = actionState.items,
-            isUpdatesCheckStatusVisible = actionState.checkUiState.isStatusVisible,
+            isUpdatesCheckStatusVisible = !isOfficial || actionState.checkUiState.isStatusVisible,
             onAction = actionState.onAction,
         )
         UpdatesFooter(
             onLocalUpdateClick = onLocalUpdateClick,
             onPreferencesClick = onPreferencesClick,
         )
+        if (isOfficial) AboutBuild(maintainers)
+    }
+}
+
+/** Why an unofficial build doesn't look for updates. */
+@Composable
+private fun UnofficialNote() {
+    Category {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.unofficial_title),
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.unofficial_description),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
+/** What an official build comes with: its changelog, and who to ask. */
+@Composable
+private fun AboutBuild(maintainers: List<Maintainer>) {
+    val context = LocalContext.current
+    Category {
+        Preference(object : PreferenceModel {
+            override val title = stringResource(R.string.show_changelog)
+            override val onClick = { Utils.openChangelog(context, DeviceInfoUtils.buildName) }
+        })
+        maintainers.forEach { maintainer ->
+            Preference(object : PreferenceModel {
+                override val title = stringResource(R.string.maintainer)
+                override val summary = { maintainer.name }
+                override val onClick = { Utils.openLink(context, maintainer.url) }
+            })
+        }
+        val issues = stringResource(R.string.report_issue_url)
+        Preference(object : PreferenceModel {
+            override val title = stringResource(R.string.report_issues)
+            override val onClick = { Utils.openLink(context, issues) }
+        })
     }
 }
 
@@ -341,7 +408,7 @@ private fun rememberUpdatesActionState(
     showDialog: (AlertDialogState) -> Unit,
     onControllerStateChanged: () -> Unit,
 ): UpdatesActionState {
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
     val activity = context as UpdatesScaffoldActivity
     val networkMonitor =
         remember { (context.applicationContext as UpdaterApplication).networkMonitor }

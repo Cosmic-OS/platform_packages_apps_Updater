@@ -3,13 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.data.source.local
+package com.cosmic.updater.data.source.local
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.data.UpdateStatus
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.data.UpdateStatus
 import java.io.File
 
 /**
@@ -70,7 +70,11 @@ data class UpdateEntity(
     val payloadPropertiesSize: Long?,
 
     @ColumnInfo(name = "download_url")
-    val downloadUrl: String?
+    val downloadUrl: String?,
+
+    /** What is new, one line each. */
+    @ColumnInfo(name = "changes")
+    val changes: String?,
 )
 
 fun Update.toEntity() = UpdateEntity(
@@ -90,7 +94,8 @@ fun Update.toEntity() = UpdateEntity(
     payloadSize = payloadSize,
     payloadPropertiesOffset = payloadPropertiesOffset,
     payloadPropertiesSize = payloadPropertiesSize,
-    downloadUrl = downloadUrl
+    downloadUrl = downloadUrl,
+    changes = changes.joinToString("\n"),
 )
 
 fun UpdateEntity.toUpdate() = Update(
@@ -110,5 +115,6 @@ fun UpdateEntity.toUpdate() = Update(
     payloadSize = payloadSize,
     payloadPropertiesOffset = payloadPropertiesOffset,
     payloadPropertiesSize = payloadPropertiesSize,
-    downloadUrl = downloadUrl
+    downloadUrl = downloadUrl,
+    changes = changes.orEmpty().lines().filter(String::isNotBlank),
 )

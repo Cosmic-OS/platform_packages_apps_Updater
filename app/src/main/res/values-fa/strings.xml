@@ -58,7 +58,6 @@
     <string name="menu_stream_updates_summary">نصب به‌روزرسانی‌ها هنگام دانلود. غیرفعال کردن ذخیره بسته‌های به‌روزرسانی برای خروجی گرفتن.</string>
     <string name="menu_delete_update">حذف</string>
     <string name="menu_export_update">صادر کردن نسخه‌ی بروز</string>
-    <string name="menu_view_downloads">مشاهده در <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g> دانلودها</string>
     <string name="menu_metered_network_warning">هشدار شبکه محدود شده</string>
     <string name="menu_metered_network_warning_summary">قبل از دانلود از طریق داده تلفن همراه هشدار دهید</string>
     <string name="menu_ab_perf_mode">به روز رسانی با اولویت بالا</string>

@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates.action
+package com.cosmic.updater.updates.action
 
 import android.content.Context
 import androidx.annotation.StringRes
-import org.lineageos.updater.R
+import com.cosmic.updater.R
 
 enum class UpdateActionType(@param:StringRes val titleRes: Int) {
     START_DOWNLOAD(R.string.action_download),
@@ -26,12 +26,9 @@ enum class UpdateActionType(@param:StringRes val titleRes: Int) {
 
     DELETE(R.string.menu_delete_update),
     EXPORT(R.string.menu_export_update),
-    VIEW_DOWNLOADS(R.string.menu_view_downloads) {
-        override fun title(context: Context) =
-            context.getString(titleRes, context.getString(R.string.brand_name))
-    };
+    VIEW_CHANGELOG(R.string.full_changelog);
 
-    open fun title(context: Context) = context.getString(titleRes)
+    fun title(context: Context) = context.getString(titleRes)
 }
 
 data class UpdateAction(

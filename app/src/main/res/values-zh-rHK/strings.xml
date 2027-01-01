@@ -42,7 +42,6 @@
     <string name="menu_stream_updates_summary">下載時安裝更新。停用此選項可保留更新檔以供匯出。</string>
     <string name="menu_delete_update">刪除</string>
     <string name="menu_export_update">匯出更新</string>
-    <string name="menu_view_downloads">前往「<xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g>」查看</string>
     <string name="menu_metered_network_warning">流動網絡數據用量警告</string>
     <string name="menu_metered_network_warning_summary">使用流動數據下載前發出警告</string>
     <string name="menu_ab_perf_mode">優先處理更新</string>

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.deviceinfo
+package com.cosmic.updater.deviceinfo
 
 import android.os.Build
 import android.os.SystemProperties
@@ -15,10 +15,11 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     private const val PROP_ALLOW_MAJOR_UPGRADES = "lineage.updater.allow_major_upgrades"
     private const val PROP_BUILD_DATE = "ro.build.date.utc"
     private const val PROP_BUILD_VERSION = "ro.cos.build.version"
-    private const val PROP_BUILD_VERSION_INCREMENTAL = "ro.build.version.incremental"
+    private const val PROP_CODENAME = "ro.cos.codename"
+    private const val PROP_COS_VERSION = "ro.cos.version"
     private const val PROP_DEVICE = "ro.lineage.device"
     private const val PROP_NEXT_DEVICE = "ro.updater.next_device"
-    private const val PROP_RELEASE_TYPE = "ro.lineage.releasetype"
+    private const val PROP_RELEASE_TYPE = "ro.cos.releasetype"
     private const val PROP_UPDATER_ALLOW_DOWNGRADING = "lineage.updater.allow_downgrading"
     private const val PROP_UPDATER_URI = "lineage.updater.uri"
     private const val PROP_UPDATE_RECOVERY = "persist.vendor.recovery_update"
@@ -36,8 +37,10 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     @JvmStatic
     val buildVersion: String = SystemProperties.get(PROP_BUILD_VERSION, "")
 
-    @JvmStatic
-    val buildVersionIncremental: String = SystemProperties.get(PROP_BUILD_VERSION_INCREMENTAL, "")
+    val codename: String = SystemProperties.get(PROP_CODENAME, "")
+
+    /** What the build is called, as its zip was before ".zip". */
+    val buildName: String = "Cosmic-OS-v" + SystemProperties.get(PROP_COS_VERSION, "")
 
     @JvmStatic
     val device: String = SystemProperties.get(PROP_NEXT_DEVICE, SystemProperties.get(PROP_DEVICE))
@@ -45,8 +48,13 @@ object DeviceInfoUtils : SettingsLibDeviceInfoUtils() {
     @JvmStatic
     val isABDevice: Boolean = SystemProperties.getBoolean(PROP_AB_DEVICE, false)
 
+    /**
+     * Whether the maintainer of this device publishes its updates in platform_vendor_ota. Every other build is updated from a
+     * file. A server of one's own, for tests, only counts where the system can be changed anyway.
+     */
     @JvmStatic
-    val releaseType: String = SystemProperties.get(PROP_RELEASE_TYPE)
+    val isOfficial: Boolean
+        get() = SystemProperties.get(PROP_RELEASE_TYPE) == "OFFICIAL" || Build.IS_DEBUGGABLE && updaterUri.isNotBlank()
 
     // Mutable at runtime
     @JvmStatic

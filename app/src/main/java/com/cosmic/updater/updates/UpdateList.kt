@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates
+package com.cosmic.updater.updates
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Column
@@ -15,10 +15,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.android.settingslib.spa.widget.ui.Category
-import org.lineageos.updater.R
-import org.lineageos.updater.ui.CollapseBar
-import org.lineageos.updater.updates.action.UpdateAction
-import org.lineageos.updater.updates.state.UpdateItemState
+import com.cosmic.updater.R
+import com.cosmic.updater.ui.CollapseBar
+import com.cosmic.updater.updates.action.UpdateAction
+import com.cosmic.updater.updates.state.UpdateItemState
 
 @Composable
 fun UpdateList(

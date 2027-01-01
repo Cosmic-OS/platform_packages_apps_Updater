@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates.action
+package com.cosmic.updater.updates.action
 
 import android.app.Activity
 import android.content.Intent
@@ -14,16 +14,16 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.core.net.toUri
-import org.lineageos.updater.R
-import org.lineageos.updater.UpdaterApplication
-import org.lineageos.updater.controller.UpdaterController
-import org.lineageos.updater.controller.UpdaterService
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
-import org.lineageos.updater.misc.Utils
-import org.lineageos.updater.util.BatteryMonitor.BatteryState
-import org.lineageos.updater.util.InstallUtils
-import org.lineageos.updater.util.StringUtil
+import com.cosmic.updater.R
+import com.cosmic.updater.UpdaterApplication
+import com.cosmic.updater.controller.UpdaterController
+import com.cosmic.updater.controller.UpdaterService
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.misc.Utils
+import com.cosmic.updater.util.BatteryMonitor.BatteryState
+import com.cosmic.updater.util.InstallUtils
+import com.cosmic.updater.util.StringUtil
 import java.time.format.FormatStyle
 
 class UpdateActionHandler(
@@ -194,15 +194,8 @@ class UpdateActionHandler(
                 )
             )
 
-            UpdateActionType.VIEW_DOWNLOADS -> activity.startActivity(
-                Intent(
-                    Intent.ACTION_VIEW,
-                    activity.getString(
-                        R.string.menu_downloads_url,
-                        DeviceInfoUtils.device,
-                    ).toUri(),
-                )
-            )
+            UpdateActionType.VIEW_CHANGELOG ->
+                Utils.openChangelog(activity, update.name.removeSuffix(".zip"))
 
             UpdateActionType.REBOOT ->
                 activity.getSystemService(PowerManager::class.java).reboot(null)

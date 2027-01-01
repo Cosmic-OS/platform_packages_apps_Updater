@@ -56,7 +56,6 @@
     <string name="menu_stream_updates_summary">התקנת עדכונים בזמן ההורדה. יש לבטל כדי לשמור את חבילות העדכון לייצוא.</string>
     <string name="menu_delete_update">מחיקה</string>
     <string name="menu_export_update">יצא עדכון</string>
-    <string name="menu_view_downloads">הצגת הורדות <xliff:g id="brand_name" example="LineageOS">%1$s</xliff:g></string>
     <string name="menu_metered_network_warning">אזהרת רשת מדודה</string>
     <string name="menu_metered_network_warning_summary"> התרע לפני הורדה באמצעות נתוני סלולר</string>
     <string name="menu_ab_perf_mode">תיעדוף תהליכי עדכון</string>

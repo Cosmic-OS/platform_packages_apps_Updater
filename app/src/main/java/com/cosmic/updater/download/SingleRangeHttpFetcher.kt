@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.download
+package com.cosmic.updater.download
 
 import android.util.Log
 import okhttp3.OkHttpClient

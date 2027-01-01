@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater.controller;
+package com.cosmic.updater.controller;
 
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -21,18 +21,18 @@ import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
-import org.lineageos.updater.R;
-import org.lineageos.updater.UpdaterApplication;
-import org.lineageos.updater.UpdaterReceiver;
-import org.lineageos.updater.UpdatesActivity;
-import org.lineageos.updater.data.Update;
-import org.lineageos.updater.data.UpdateStatus;
-import org.lineageos.updater.data.UserPreferencesRepository;
-import org.lineageos.updater.misc.Utils;
-import org.lineageos.updater.notifications.NotificationHelper;
-import org.lineageos.updater.util.InstallUtils;
-import org.lineageos.updater.util.OtaMetadataParser;
-import org.lineageos.updater.util.StringUtil;
+import com.cosmic.updater.R;
+import com.cosmic.updater.UpdaterApplication;
+import com.cosmic.updater.UpdaterReceiver;
+import com.cosmic.updater.UpdatesActivity;
+import com.cosmic.updater.data.Update;
+import com.cosmic.updater.data.UpdateStatus;
+import com.cosmic.updater.data.UserPreferencesRepository;
+import com.cosmic.updater.misc.Utils;
+import com.cosmic.updater.notifications.NotificationHelper;
+import com.cosmic.updater.util.InstallUtils;
+import com.cosmic.updater.util.OtaMetadataParser;
+import com.cosmic.updater.util.StringUtil;
 
 import java.io.IOException;
 import java.time.format.FormatStyle;
@@ -81,7 +81,7 @@ public class UpdaterService extends Service {
         mNotificationManager = getSystemService(NotificationManager.class);
         mNotificationBuilder = new NotificationCompat.Builder(this,
                 NotificationHelper.CHANNEL_ONGOING);
-        mNotificationBuilder.setSmallIcon(R.drawable.ic_notification);
+        mNotificationBuilder.setSmallIcon(R.drawable.ic_comet);
         mNotificationBuilder.setShowWhen(false);
         mNotificationStyle = new NotificationCompat.BigTextStyle();
         mNotificationBuilder.setStyle(mNotificationStyle);
@@ -95,6 +95,11 @@ public class UpdaterService extends Service {
             @Override
             public void onReceive(Context context, Intent intent) {
                 String downloadId = intent.getStringExtra(UpdaterController.EXTRA_DOWNLOAD_ID);
+                if (!UpdaterController.ACTION_UPDATE_REMOVED.equals(intent.getAction())
+                        && mUpdaterController.getUpdate(downloadId) == null) {
+                    // It was withdrawn in the meantime.
+                    return;
+                }
                 if (UpdaterController.ACTION_UPDATE_STATUS.equals(intent.getAction())) {
                     Update update = mUpdaterController.getUpdate(downloadId);
                     setNotificationTitle(update);
@@ -350,7 +355,7 @@ public class UpdaterService extends Service {
                 mNotificationBuilder.setProgress(0, 0, true);
                 mNotificationStyle.setSummaryText(null);
                 mNotificationBuilder.setStyle(mNotificationStyle);
-                mNotificationBuilder.setSmallIcon(R.drawable.ic_notification);
+                mNotificationBuilder.setSmallIcon(R.drawable.ic_comet);
                 mNotificationBuilder.mActions.clear();
                 String text = getString(R.string.verifying_download_notification);
                 mNotificationStyle.bigText(text);
@@ -362,7 +367,7 @@ public class UpdaterService extends Service {
                 stopForeground(STOP_FOREGROUND_DETACH);
                 mNotificationBuilder.mActions.clear();
                 mNotificationBuilder.setStyle(null);
-                mNotificationBuilder.setSmallIcon(R.drawable.ic_notification);
+                mNotificationBuilder.setSmallIcon(R.drawable.ic_comet);
                 mNotificationBuilder.setProgress(0, 0, false);
                 String text = getString(R.string.download_completed_notification);
                 mNotificationBuilder.setContentText(text);
@@ -391,7 +396,7 @@ public class UpdaterService extends Service {
             case INSTALLING: {
                 mNotificationBuilder.mActions.clear();
                 mNotificationBuilder.setStyle(mNotificationStyle);
-                mNotificationBuilder.setSmallIcon(R.drawable.ic_notification);
+                mNotificationBuilder.setSmallIcon(R.drawable.ic_comet);
                 mNotificationBuilder.setProgress(0, 0, false);
                 mNotificationStyle.setSummaryText(null);
                 String text = UpdateInstaller.isInstalling() ?
@@ -410,11 +415,11 @@ public class UpdaterService extends Service {
                 stopForeground(STOP_FOREGROUND_DETACH);
                 mNotificationBuilder.mActions.clear();
                 mNotificationBuilder.setStyle(null);
-                mNotificationBuilder.setSmallIcon(R.drawable.ic_notification);
+                mNotificationBuilder.setSmallIcon(R.drawable.ic_comet);
                 mNotificationBuilder.setProgress(0, 0, false);
                 String text = getString(R.string.installing_update_finished);
                 mNotificationBuilder.setContentText(text);
-                mNotificationBuilder.addAction(R.drawable.ic_notification,
+                mNotificationBuilder.addAction(R.drawable.ic_comet,
                         getString(R.string.reboot),
                         getRebootPendingIntent());
                 mNotificationBuilder.setTicker(text);

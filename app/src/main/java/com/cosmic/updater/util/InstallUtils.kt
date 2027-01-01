@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.util
+package com.cosmic.updater.util
 
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
 import java.io.File
 
 object InstallUtils {

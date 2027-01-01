@@ -3,29 +3,33 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater
+package com.cosmic.updater
 
 import android.app.Application
+import androidx.compose.runtime.Composable
+import app.cosmic.pages.CosmicPages
+import app.cosmic.pages.PageBook
 import com.android.settingslib.spa.framework.common.SettingsPageProviderRepository
 import com.android.settingslib.spa.framework.common.SpaEnvironment
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
+import com.android.settingslib.spa.framework.theme.SpaLook
 import kotlinx.coroutines.MainScope
-import org.lineageos.updater.data.AppStateRepository
-import org.lineageos.updater.data.UpdatesRepository
-import org.lineageos.updater.data.UserPreferencesRepository
-import org.lineageos.updater.data.source.local.UpdatesDatabase
-import org.lineageos.updater.data.source.local.UpdatesLocalDataSource
-import org.lineageos.updater.data.source.network.UpdatesNetworkDataSource
-import org.lineageos.updater.notifications.NotificationHelper
-import org.lineageos.updater.util.BatteryMonitor
-import org.lineageos.updater.util.NetworkMonitor
+import com.cosmic.updater.data.AppStateRepository
+import com.cosmic.updater.data.UpdatesRepository
+import com.cosmic.updater.data.UserPreferencesRepository
+import com.cosmic.updater.data.source.local.UpdatesDatabase
+import com.cosmic.updater.data.source.local.UpdatesLocalDataSource
+import com.cosmic.updater.data.source.network.UpdatesNetworkDataSource
+import com.cosmic.updater.notifications.NotificationHelper
+import com.cosmic.updater.ui.pageLook
+import com.cosmic.updater.util.BatteryMonitor
+import com.cosmic.updater.util.NetworkMonitor
 
 class UpdaterApplication : Application() {
     private val coroutineScope = MainScope()
     private val database by lazy { UpdatesDatabase.getInstance(applicationContext) }
     private val networkDataSource by lazy { UpdatesNetworkDataSource(applicationContext) }
     private val localDataSource by lazy { UpdatesLocalDataSource(database.updateDao()) }
-
 
     val batteryMonitor by lazy {
         BatteryMonitor(applicationContext, coroutineScope, userPreferencesRepository)
@@ -40,11 +44,13 @@ class UpdaterApplication : Application() {
             notificationHelper = notificationHelper,
             networkDataSource = networkDataSource,
             localDataSource = localDataSource,
+            appStateRepository = appStateRepository,
         )
     }
 
     override fun onCreate() {
         super.onCreate()
+        CosmicPages.install(this, object : PageBook {})
         notificationHelper.setUpNotificationChannels()
         SpaEnvironmentFactory.reset(object : SpaEnvironment(applicationContext) {
             override val pageProviderRepository = lazy {
@@ -52,6 +58,9 @@ class UpdaterApplication : Application() {
             }
 
             override val isSpaExpressiveEnabled = true
+
+            @Composable
+            override fun look(): SpaLook? = pageLook()
         })
     }
 }

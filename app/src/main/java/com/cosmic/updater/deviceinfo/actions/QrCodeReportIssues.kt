@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.deviceinfo.actions
+package com.cosmic.updater.deviceinfo.actions
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.android.settingslib.qrcode.QrCodeGenerator
-import org.lineageos.updater.R
+import com.cosmic.updater.R
 
 private val QrCodeSize = 200.dp
 

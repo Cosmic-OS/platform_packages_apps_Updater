@@ -3,19 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.data
+package com.cosmic.updater.data
 
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
-import org.lineageos.updater.data.source.local.UpdatesLocalDataSource
-import org.lineageos.updater.data.source.network.UpdatesNetworkDataSource
-import org.lineageos.updater.data.source.network.toUpdate
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
-import org.lineageos.updater.notifications.NotificationHelper
-import org.lineageos.updater.util.NetworkMonitor
+import com.cosmic.updater.data.source.local.UpdatesLocalDataSource
+import com.cosmic.updater.data.source.network.UpdatesNetworkDataSource
+import com.cosmic.updater.data.source.network.toUpdate
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.notifications.NotificationHelper
+import com.cosmic.updater.util.NetworkMonitor
 import java.io.IOException
 
 private const val TAG = "UpdatesRepository"
@@ -25,19 +25,21 @@ class UpdatesRepository(
     private val notificationHelper: NotificationHelper,
     private val networkDataSource: UpdatesNetworkDataSource,
     private val localDataSource: UpdatesLocalDataSource,
+    private val appStateRepository: AppStateRepository,
 ) {
     fun observeLocalUpdates(): Flow<List<Update>> = localDataSource.observeUpdates()
 
     /**
      * Fetches available updates from the server, syncs the local database, and posts a
-     * notification if new updates are found. Callers observe [observeLocalUpdates] for results —
+     * notification if new updates are found and it should [notify]. Callers observe [observeLocalUpdates] for results —
      * Room only emits when the stored data actually changes.
      *
-     * @return the timestamp of the fetch, or null if skipped due to no network.
+     * @return the timestamp of the fetch, or null if there is no network or this build is not official.
      * @throws IOException on network or HTTP errors.
      * @throws SerializationException if the response cannot be parsed.
      */
-    suspend fun fetchUpdates(): Long? {
+    suspend fun fetchUpdates(notify: Boolean = false): Long? {
+        if (!DeviceInfoUtils.isOfficial) return null
         if (!networkMonitor.currentNetworkState.isOnline) return null
 
         val localUpdates = withContext(Dispatchers.IO) {
@@ -53,15 +55,13 @@ class UpdatesRepository(
             }
         }
 
-        val networkUpdates = withContext(Dispatchers.IO) {
-            networkDataSource.fetchUpdates().map { it.toUpdate() }.filter { filterUpdates(it) }
-        }
-
-        if (networkUpdates.isEmpty()) return System.currentTimeMillis()
+        val device = withContext(Dispatchers.IO) { networkDataSource.fetchDevice() }
+        appStateRepository.setMaintainers(device.maintainers.map { it.toMaintainer() })
+        val networkUpdates = device.builds.map { it.toUpdate() }.filter { filterUpdates(it) }
 
         val networkIds = networkUpdates.map { it.downloadId }.toSet()
 
-        if (localUpdates.isNotEmpty() && networkUpdates.any { it.downloadId !in localUpdates }) {
+        if (notify && networkUpdates.any { it.downloadId !in localUpdates }) {
             notificationHelper.showNewUpdatesNotification()
         }
 
@@ -102,11 +102,6 @@ class UpdatesRepository(
 
         if (update.osSdkLevel < DeviceInfoUtils.sdkLevel) {
             Log.d(TAG, "${update.name} is older than current Android version")
-            return false
-        }
-
-        if (!update.type.equals(DeviceInfoUtils.releaseType, ignoreCase = true)) {
-            Log.d(TAG, "${update.name} has type ${update.type}")
             return false
         }
         return true

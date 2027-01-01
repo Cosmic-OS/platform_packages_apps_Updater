@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2020-2022 SHIFT GmbH
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater;
+package com.cosmic.updater;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -12,11 +12,11 @@ import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
-import org.lineageos.updater.controller.UpdaterController;
-import org.lineageos.updater.data.Update;
-import org.lineageos.updater.data.UpdateStatus;
-import org.lineageos.updater.misc.Utils;
-import org.lineageos.updater.util.OtaMetadataParser;
+import com.cosmic.updater.controller.UpdaterController;
+import com.cosmic.updater.data.Update;
+import com.cosmic.updater.data.UpdateStatus;
+import com.cosmic.updater.misc.Utils;
+import com.cosmic.updater.util.OtaMetadataParser;
 
 import java.io.File;
 import java.io.FileInputStream;

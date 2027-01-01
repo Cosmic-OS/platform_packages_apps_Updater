@@ -3,15 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updates.state
+package com.cosmic.updater.updates.state
 
 import androidx.annotation.StringRes
-import org.lineageos.updater.R
-import org.lineageos.updater.controller.UpdaterController
-import org.lineageos.updater.data.Update
-import org.lineageos.updater.data.UpdateStatus
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
-import org.lineageos.updater.util.InstallUtils
+import com.cosmic.updater.R
+import com.cosmic.updater.controller.UpdaterController
+import com.cosmic.updater.data.Update
+import com.cosmic.updater.data.UpdateStatus
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.util.InstallUtils
 
 enum class UpdateOperationPhase(
     @param:StringRes val titleRes: Int? = null,

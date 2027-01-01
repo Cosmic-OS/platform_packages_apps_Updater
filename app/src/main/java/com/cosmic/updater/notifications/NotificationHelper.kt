@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.notifications
+package com.cosmic.updater.notifications
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -12,10 +12,10 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.getSystemService
-import org.lineageos.updater.R
-import org.lineageos.updater.UpdatesActivity
-import org.lineageos.updater.deviceinfo.DeviceInfoUtils
-import org.lineageos.updater.util.StringUtil
+import com.cosmic.updater.R
+import com.cosmic.updater.UpdatesActivity
+import com.cosmic.updater.deviceinfo.DeviceInfoUtils
+import com.cosmic.updater.util.StringUtil
 import java.time.format.FormatStyle
 
 class NotificationHelper(context: Context) {
@@ -66,7 +66,7 @@ class NotificationHelper(context: Context) {
             .setContentIntent(intent)
             .setContentTitle(appContext.getString(R.string.new_updates_found_title))
             .setContentText(appContext.getString(R.string.new_updates_found_summary))
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(R.drawable.ic_comet)
             .build()
         notificationManager.notify(ID_NEW_UPDATES, notification)
     }
@@ -93,7 +93,7 @@ class NotificationHelper(context: Context) {
                 .setCategory(Notification.CATEGORY_ERROR)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(intent)
-                .setSmallIcon(R.drawable.ic_notification)
+                .setSmallIcon(R.drawable.ic_comet)
                 .setContentTitle(appContext.getString(R.string.update_failed_notification))
                 .setStyle(Notification.BigTextStyle().bigText(buildInfo))
                 .setContentText(buildInfo)

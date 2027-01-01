@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.ui.tv
+package com.cosmic.updater.ui.tv
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -40,16 +40,16 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import org.lineageos.updater.R
-import org.lineageos.updater.deviceinfo.DeviceInfoBanner
-import org.lineageos.updater.updates.action.AlertDialogState
-import org.lineageos.updater.updates.action.UpdateAction
-import org.lineageos.updater.updates.state.ProgressState
-import org.lineageos.updater.updates.state.UpdateItemState
-import org.lineageos.updater.updatescheck.UpdatesCheckModel
-import org.lineageos.updater.updatescheck.UpdatesCheckState
-import org.lineageos.updater.updatescheck.UpdatesCheckUiState
-import org.lineageos.updater.updatescheck.formatLastCheckedText
+import com.cosmic.updater.R
+import com.cosmic.updater.deviceinfo.DeviceInfoBanner
+import com.cosmic.updater.updates.action.AlertDialogState
+import com.cosmic.updater.updates.action.UpdateAction
+import com.cosmic.updater.updates.state.ProgressState
+import com.cosmic.updater.updates.state.UpdateItemState
+import com.cosmic.updater.updatescheck.UpdatesCheckModel
+import com.cosmic.updater.updatescheck.UpdatesCheckState
+import com.cosmic.updater.updatescheck.UpdatesCheckUiState
+import com.cosmic.updater.updatescheck.formatLastCheckedText
 
 private const val KEY_CHECK = "check"
 private const val KEY_LOCAL_UPDATE = "local_update"

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.misc
+package com.cosmic.updater.misc
 
 object Constants {
 

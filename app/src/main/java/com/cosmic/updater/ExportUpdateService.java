@@ -2,7 +2,7 @@
  * SPDX-FileCopyrightText: The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
  */
-package org.lineageos.updater;
+package com.cosmic.updater;
 
 import android.app.NotificationManager;
 import android.app.Service;
@@ -16,8 +16,8 @@ import android.widget.Toast;
 
 import androidx.core.app.NotificationCompat;
 
-import org.lineageos.updater.util.FileUtils;
-import org.lineageos.updater.notifications.NotificationHelper;
+import com.cosmic.updater.util.FileUtils;
+import com.cosmic.updater.notifications.NotificationHelper;
 
 import java.io.File;
 import java.io.IOException;
@@ -113,7 +113,7 @@ public class ExportUpdateService extends Service {
         notificationStyle.setBigContentTitle(getString(R.string.dialog_export_title));
         notificationStyle.bigText(fileName);
         notificationBuilder.setStyle(notificationStyle);
-        notificationBuilder.setSmallIcon(R.drawable.ic_notification);
+        notificationBuilder.setSmallIcon(R.drawable.ic_comet);
 
         startForeground(NOTIFICATION_ID, notificationBuilder.build(),
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);

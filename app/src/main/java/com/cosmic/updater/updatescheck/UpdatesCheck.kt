@@ -3,23 +3,25 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.updater.updatescheck
+package com.cosmic.updater.updatescheck
 
 import android.content.Context
 import android.os.SystemClock
 import android.text.format.DateFormat
 import android.text.format.DateUtils
-import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,24 +31,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.airbnb.lottie.compose.LottieConstants
+import com.android.settingslib.spa.framework.theme.LocalSpaLook
 import com.android.settingslib.spa.framework.theme.SettingsDimension
-import com.android.settingslib.spa.widget.ui.SettingsBody
-import kotlinx.coroutines.delay
-import org.lineageos.updater.R
-import org.lineageos.updater.ui.Lottie
+import com.android.settingslib.spa.framework.theme.SettingsSpace
+import com.cosmic.updater.R
+import com.cosmic.updater.ui.StatusRing
 import java.util.Date
+import kotlinx.coroutines.delay
 
 private const val MIN_CHECKING_DURATION_MILLIS = 2_000L
-
-// Matches SettingsLib's expressive zero-state background size.
-private val AnimationSize = 160.dp
 
 sealed interface UpdatesCheckState {
     data object Idle : UpdatesCheckState
@@ -84,30 +85,31 @@ fun UpdatesCheck(
         formatLastCheckedText(context, model.lastCheckedTimestamp)
     }
 
+    val look = LocalSpaLook.current
+
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(SettingsDimension.itemPadding),
+            .padding(horizontal = SettingsSpace.small1, vertical = SettingsSpace.small1),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SettingsDimension.itemPaddingVertical),
     ) {
         when (uiState.displayedState) {
             UpdatesCheckState.Idle -> Unit
             UpdatesCheckState.Checking -> StatusContent(
-                R.raw.sysupdater_progress,
+                painterResource(R.drawable.ic_comet),
                 R.string.checking_for_updates,
+                isBusy = true,
             )
 
             UpdatesCheckState.NoInternet -> StatusContent(
-                R.raw.sysupdater_error,
+                rememberVectorPainter(Icons.Outlined.CloudOff),
                 R.string.check_your_internet_connection,
-                iterations = 1,
             )
 
             UpdatesCheckState.Error -> StatusContent(
-                R.raw.sysupdater_error,
+                rememberVectorPainter(Icons.Outlined.ErrorOutline),
                 R.string.updates_check_failed,
-                iterations = 1,
             )
         }
 
@@ -117,11 +119,10 @@ fun UpdatesCheck(
 
         Text(
             text = lastCheckedText,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(end = SettingsDimension.itemPaddingEnd),
+            modifier = Modifier.fillMaxWidth(),
+            color = look?.muted ?: MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.End,
+            textAlign = TextAlign.Center,
         )
     }
 }
@@ -131,39 +132,38 @@ private fun CheckForUpdatesButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FilledTonalButton(
+    val look = LocalSpaLook.current
+    TextButton(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        modifier = modifier.fillMaxWidth().height(48.dp).then(look?.button() ?: Modifier),
+        colors = ButtonDefaults.textButtonColors(
+            containerColor = if (look == null) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onSurface,
         ),
     ) {
-        Text(text = stringResource(R.string.check_for_updates))
+        Text(text = stringResource(R.string.check_for_updates), style = MaterialTheme.typography.titleSmall)
     }
 }
 
-/**
- * Shows the animated status illustration and its matching message.
- */
+/** Says how the check is going. */
 @Composable
 private fun StatusContent(
-    @RawRes animationResId: Int,
+    sign: Painter,
     @StringRes textResId: Int,
-    iterations: Int = LottieConstants.IterateForever,
+    isBusy: Boolean = false,
 ) {
-    val text = stringResource(textResId)
+    val ink = LocalSpaLook.current?.ink ?: MaterialTheme.colorScheme.onSurface
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SettingsDimension.itemPaddingVertical),
     ) {
-        Lottie(
-            resId = animationResId,
-            modifier = Modifier
-                .size(AnimationSize)
-                .semantics { contentDescription = text },
-            iterations = iterations,
+        StatusRing(sign, isBusy, color = if (isBusy) MaterialTheme.colorScheme.primary else ink)
+        Text(
+            text = stringResource(textResId),
+            color = ink,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
         )
-        SettingsBody(text)
     }
 }
 
